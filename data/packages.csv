@@ -1,0 +1,6 @@
+package_id,recipient_name,address,floor,delivery_note,dropoff_authorized,dropoff_location
+P001,Anna Beispiel,Musterstrasse 12,2. OG,Bitte klingeln,false,
+P002,Max Muster,Beispielweg 8,EG,Garage links neben dem Haus,true,Garage
+P003,Lena Beispiel,Teststrasse 25,1. OG,Keine Ablagegenehmigung,false,
+P004,Tom Muster,Demoweg 6,EG,Zugang zum Ablageort pruefen,true,Gartenhaus
+P005,Sara Beispiel,Musterallee 14,3. OG,Ablageort fehlt - Daten pruefen,true,

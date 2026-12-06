@@ -1,0 +1,20 @@
+# 忽略Python缓存。
+# Python-Cache ignorieren.
+__pycache__/
+*.pyc
+
+# 忽略本地虚拟环境。
+# Lokale virtuelle Umgebungen ignorieren.
+.venv/
+venv/
+
+# 忽略运行数据库和生成的导出文件。
+# Laufzeitdatenbanken und erzeugte Exporte ignorieren.
+data/*.db
+data/*.db-*
+data/attempts_export.csv
+
+# 忽略本地密钥配置。
+# Lokale Konfiguration mit Zugangsdaten ignorieren.
+.env
+.streamlit/secrets.toml
