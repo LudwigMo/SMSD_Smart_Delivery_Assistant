@@ -18,3 +18,11 @@ data/attempts_export.csv
 # Lokale Konfiguration mit Zugangsdaten ignorieren.
 .env
 .streamlit/secrets.toml
+
+# 忽略自动生成的特征文件。
+# Automatisch erzeugte Merkmalsdatei ignorieren.
+data/attempt_features.csv
+
+# 忽略本机编辑器配置。
+# Lokale Editor-Konfiguration ignorieren.
+.vscode/
