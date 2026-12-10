@@ -1,0 +1,39 @@
+test_complete_flow (test_http.HTTPTest.test_complete_flow) ... 127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /qr HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /lookup HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=f11a885f-9405-4d32-93ae-509121a3641d HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /situation HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=f11a885f-9405-4d32-93ae-509121a3641d HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /situation HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=f11a885f-9405-4d32-93ae-509121a3641d HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /confirm HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=f11a885f-9405-4d32-93ae-509121a3641d HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /confirm HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=f11a885f-9405-4d32-93ae-509121a3641d HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /lookup HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=66ce75cb-39db-4212-99b1-ebcbcdbcdc8f HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /situation HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=66ce75cb-39db-4212-99b1-ebcbcdbcdc8f HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /confirm HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=66ce75cb-39db-4212-99b1-ebcbcdbcdc8f HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /lookup HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=4ff356da-9c81-4307-a541-5b1e65a7ae8f HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /situation HTTP/1.1" 303 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "GET /?attempt_id=4ff356da-9c81-4307-a541-5b1e65a7ae8f HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /confirm HTTP/1.1" 400 -
+127.0.0.1 - - [10/Dec/2026 13:33:35] "POST /lookup HTTP/1.1" 400 -
+ok
+test_mqtt_logic_no_network (test_sihan.IntegrationTests.test_mqtt_logic_no_network) ... ok
+test_p001 (test_sihan.IntegrationTests.test_p001) ... ok
+test_p002 (test_sihan.IntegrationTests.test_p002) ... ok
+test_p003 (test_sihan.IntegrationTests.test_p003) ... ok
+test_p004 (test_sihan.IntegrationTests.test_p004) ... ok
+test_p005 (test_sihan.IntegrationTests.test_p005) ... ok
+test_qr (test_sihan.IntegrationTests.test_qr) ... ok
+test_retry (test_sihan.IntegrationTests.test_retry) ... ok
+test_tampering (test_sihan.IntegrationTests.test_tampering) ... ok
+test_unknown (test_sihan.IntegrationTests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.718s
+
+OK

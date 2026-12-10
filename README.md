@@ -12,9 +12,9 @@ Der Smart Delivery Assistant unterstützt Zusteller bei der Anzeige
 von Paketinformationen und bei situationsabhängigen Entscheidungen.  
 Smart Delivery Assistant 帮助投递员查看包裹信息，并根据现场情况提供操作建议。
 
-Die Idee einer Datenbrille wird im Prototyp durch eine einfache
-Benutzeroberfläche simuliert. Der bisher geprüfte Ablauf läuft im Terminal.  
-原型计划通过简单用户界面模拟智能眼镜，目前已验证的流程在终端运行。
+Die Idee einer Datenbrille wird im Prototyp durch eine deutschsprachige
+Weboberfläche simuliert. Der Terminalablauf bleibt als Alternative erhalten.  
+原型通过德语网页模拟智能眼镜，原终端流程仍可使用。
 
 Das DHL-Szenario dient als Anwendungsbeispiel.
 Es besteht keine Verbindung zu DHL-Systemen. Alle Paketdaten sind fiktiv.  
@@ -42,15 +42,17 @@ Bereits umgesetzt und geprüft:
 - Demo-Diagramme und Merkmale erzeugen.  
   生成演示图表和特征。
 
-Für die weitere Integration vorgesehen:  
-后续计划对接：
+Zusätzlich umgesetzt und im integrierten Prototyp geprüft:  
+集成原型中新增并验证的功能：
 
 - Benutzeroberfläche zur Simulation einer Datenbrille.  
   模拟智能眼镜的用户界面。
-- QR-Code-Erkennung.  
-  二维码识别。
-- MQTT-Kommunikation und ThingsBoard-Dashboard.  
-  MQTT 通信与 ThingsBoard 看板。
+- QR-Code-Erkennung aus Bilddateien (OpenCV; automatisiert geprüft).  
+  二维码图片识别（OpenCV，已通过自动化测试）。
+- Lokale MQTT-Kommunikation mit aMQTT und TLS-geschützte Cloud-Anbindung an ThingsBoard.  
+  使用 aMQTT 进行本地 MQTT 通信，并通过 TLS 连接 ThingsBoard 云端。
+- Offline-Speicherung, nachträgliche Synchronisierung und Dashboard mit fünf KPI-Karten und einer Zeitreihe.  
+  离线保存、补发同步、五个 KPI 卡片及时间序列看板。
 
 ## 3. Aufgabenverteilung / 分工
 
@@ -71,14 +73,30 @@ Abhängigkeiten installieren:
 python -m pip install -r requirements.txt
 ```
 
-Die bisherige Entwicklung und Ausführung erfolgte mit Python 3.12.7.  
-目前使用 Python 3.12.7 进行开发和运行。
+Der ursprüngliche Terminalkern wurde mit Python 3.12.7 entwickelt. Die Web-/IoT-Integration wurde unter Windows mit Python 3.13 geprüft. Für die vollständige Demo siehe [Integrationsanleitung](docs/README_SIHAN.md).  
+原终端核心使用 Python 3.12.7 开发；网页与物联网集成在 Windows Python 3.13 下验证。完整演示参见集成指南。
 
 SQLite ist Bestandteil der Python-Standardbibliothek.
 Matplotlib wird für die Diagrammerstellung benötigt.  
 SQLite 属于 Python 标准库，Matplotlib 用于生成图表。
 
 ## 5. Zustellablauf starten / 启动投递流程
+
+### Web- und IoT-Demo / 网页与物联网演示
+
+Im Projektverzeichnis eine virtuelle Umgebung mit Python 3.13 erstellen und die vollständigen Abhängigkeiten installieren.  
+在项目根目录使用 Python 3.13 创建虚拟环境并安装完整依赖。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-sihan.txt
+.\.venv\Scripts\python.exe src/sihan_web.py
+```
+
+Browser: http://127.0.0.1:8501 . Für MQTT und ThingsBoard zwei weitere Terminals nach [README_SIHAN](docs/README_SIHAN.md) starten. Der Device-Token wird nur lokal eingegeben. Dashboard-Konfiguration: `config/thingsboard_dashboard.json` (bei anderem Device neu binden).  
+浏览器打开上述地址。按集成指南启动另外两个终端以连接 MQTT 和 ThingsBoard；密钥仅在本地输入。看板配置可导入，换设备需重新绑定。
+
+### Terminal-Alternative / 原终端方式
 
 ```powershell
 python src/main.py
@@ -165,12 +183,24 @@ Prüft, ob dieselbe Versuch-ID ohne zusätzlichen Datensatz erneut verarbeitet w
 需要至少一条已有演示记录。
 检查重复处理相同尝试编号时是否不会新增记录。
 
+### Integrationsprüfung / 集成测试
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Am 10.12.2026 bestanden alle 11 automatisierten Tests im zusammengeführten lokalen Git-Arbeitsverzeichnis (1,087 s). Im separaten Windows-/Cloud-Test stiegen die bestätigten Demo-Versuche von 4 auf 5, die Erfolgszahl von 2 auf 3; die Cloud- und lokalen KPIs stimmten überein. Details und offene Prüfungen: [Windows-/Cloud-Test](docs/test_sihan_windows.md).  
+2026年12月10日，合并后的本地 Git 工作目录通过全部11项自动化测试（1.087秒）。此前 Windows 与云端测试中确认次数由4增至5、成功次数由2增至3，云端与本地指标一致。详见测试文档及待确认项目。
+
 ## 9. Dokumentation / 文档
 
 - [Schnittstellenbeschreibung / 接口说明](docs/interface_contract.md)
 - [Datenstrategie / 数据策略](docs/data_strategy.md)
 - [Feature Engineering / 特征工程](docs/feature_engineering.md)
 - [Testprotokoll / 测试记录](docs/test_results.md)
+- [Web, MQTT, ThingsBoard / 网页、MQTT 与 ThingsBoard](docs/README_SIHAN.md)
+- [Windows-/Cloud-Integrationstest / 集成测试](docs/test_sihan_windows.md)
+- [Integrationsbericht (Entwurf) / 集成报告草稿](docs/report_sihan_draft.md)
 
 ## 10. Zusammenarbeit / 协作
 
@@ -180,6 +210,9 @@ und anschließend über einen Pull Request nach `main` integriert.
 
 Der Analysebranch von Zhenning heißt `zhenning-analysis`.  
 Zhenning 的分析工作分支为 `zhenning-analysis`。
+
+Sihans Integrationsbranch heißt `sihan-ui-iot`.  
+Sihan 的集成分支为 `sihan-ui-iot`。
 
 Laufzeitdatenbanken, erzeugte CSV-Dateien und lokale Zugangsdaten
 werden gemäß `.gitignore` nicht versioniert.
@@ -207,3 +240,9 @@ Die Ergebnisse belegen keine Verbesserung der realen Zustelleffizienz.
 Die erzeugten Merkmale dienen der Demonstration.
 Es wurde kein Vorhersagemodell trainiert.  
 生成的特征用于演示，目前没有训练预测模型。
+
+Die Datenbrille ist eine Bildschirm-Simulation, keine echte Hardware. Die QR-Erkennung nutzt Bilddateien, keine kontinuierliche Live-Kamera. Die Cloud-Zeitreihe zeigt Empfangs-/Synchronisationszeitpunkte. QoS 1 ist keine Exactly-once-Garantie.  
+智能眼镜是屏幕模拟，不是真实硬件。二维码识别使用图片而非实时摄像头。云端时间序列表示接收或同步时间；QoS 1 不保证恰好一次。
+
+KI-Hinweis: ChatGPT unterstützte Sihans Integrationscode, Testentwürfe und die Aktualisierung dieser Dokumentation. Ausführung und Überprüfung erfolgten anhand der dokumentierten Tests; offene Prüfungen sind ausgewiesen.  
+AI 说明：ChatGPT 辅助 Sihan 的集成代码、测试草稿和本文档更新；运行和核验以记录的测试为依据，未完成的验证已标明。
